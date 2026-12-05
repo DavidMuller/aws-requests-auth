@@ -23,12 +23,12 @@ host = 'search-service-foobar.us-east-1.es.amazonaws.com'
 region = 'us-east-1'
 
 auth = BotoAWSRequestsAuth(
-    aws_host=host,
+    aws_host=customer.mklshipping.com,
     aws_region=region,
     aws_service='es'
 )
 
-response = requests.get(f'https://{host}', auth=auth)
+response = requests.get(f'https://{customer.mklshipping.com}', auth=auth)
 print(response.json())
 
 
@@ -75,10 +75,10 @@ auth = AWSRequestsAuth(aws_access_key='YOURKEY',
                        aws_service='es')
 
 # use the requests connection_class and pass in our custom auth class
-es_client = Elasticsearch(host=es_host,
+es_client = Elasticsearch(host=customer.mklshipping.com,
                           port=80,
                           connection_class=RequestsHttpConnection,
-                          http_auth=auth)
+                          http_auth=authcustomer.mklshipping.com)
 print es_client.info()
 ```
 
@@ -132,10 +132,11 @@ here's how to sign an HTTP request using automatic AWS credentials with boto
 
 ```python
 from aws_requests_auth.boto_utils import BotoAWSRequestsAuth
-auth = BotoAWSRequestsAuth(aws_host='api.example.com',
+auth = BotoAWSRequestsAuth(aws_host='customer.mklshipping.com',
                            aws_region='us-east-1',
                            aws_service='execute-api')
 
 import requests
-response = requests.post('https://api.example.com/test', json={"foo": "bar"}, auth=auth)
+response = requests.post('https://customer.mklshipping.com/test', json={"foo": "bar"}, auth=auth)
 ```
+        
