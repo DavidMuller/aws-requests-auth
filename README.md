@@ -15,20 +15,22 @@ pip install aws-requests-auth
 
 # Usage
 
-```python
+import boto3
 import requests
-from aws_requests_auth.aws_auth import AWSRequestsAuth
+from aws_requests_auth.boto_utils import BotoAWSRequestsAuth
 
-# let's talk to our AWS Elasticsearch cluster
-auth = AWSRequestsAuth(aws_access_key='YOURKEY',
-                       aws_secret_access_key='YOURSECRET',
-                       aws_host='search-service-foobar.us-east-1.es.amazonaws.com',
-                       aws_region='us-east-1',
-                       aws_service='es')
+host = 'search-service-foobar.us-east-1.es.amazonaws.com'
+region = 'us-east-1'
 
-response = requests.get('http://search-service-foobar.us-east-1.es.amazonaws.com',
-                        auth=auth)
-print response.content
+auth = BotoAWSRequestsAuth(
+    aws_host=host,
+    aws_region=region,
+    aws_service='es'
+)
+
+response = requests.get(f'https://{host}', auth=auth)
+print(response.json())
+
 
 {
   "status" : 200,
