@@ -2,8 +2,7 @@
 
 # AWS Signature Version 4 Signing Process with python requests
 
-This package allows you to authenticate to AWS with Amazon's [signature version 4 signing process](https://docs.aws.amazon.com/general/latest/gr/signature-version-4.html) with the python [requests](https://requests.readthedocs.io/en/master/) library.
-
+This library signs HTTP requests to AWS services using AWS Signature Version 4. It works with Python’s `requests` library.
 Tested with both python `2.7` and `3`.
 
 (Conceivably, the authentication class is flexible enough to be used with any AWS service, but it was initially created to interface with AWS Elasticsearch instances.)
