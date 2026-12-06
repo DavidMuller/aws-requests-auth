@@ -2,8 +2,7 @@
 
 # AWS Signature Version 4 Signing Process with python requests
 
-This package allows you to authenticate to AWS with Amazon's [signature version 4 signing process](https://docs.aws.amazon.com/general/latest/gr/signature-version-4.html) with the python [requests](https://requests.readthedocs.io/en/master/) library.
-
+This library signs HTTP requests to AWS services using AWS Signature Version 4. It works with Python’s `requests` library.
 Tested with both python `2.7` and `3`.
 
 (Conceivably, the authentication class is flexible enough to be used with any AWS service, but it was initially created to interface with AWS Elasticsearch instances.)
@@ -16,31 +15,18 @@ pip install aws-requests-auth
 
 # Usage
 
+Install the optional credential provider dependency with `pip install botocore`.
+
 ```python
 import requests
-from aws_requests_auth.aws_auth import AWSRequestsAuth
+from aws_requests_auth.boto_utils import BotoAWSRequestsAuth
 
-# let's talk to our AWS Elasticsearch cluster
-auth = AWSRequestsAuth(aws_access_key='YOURKEY',
-                       aws_secret_access_key='YOURSECRET',
-                       aws_host='search-service-foobar.us-east-1.es.amazonaws.com',
-                       aws_region='us-east-1',
-                       aws_service='es')
+host = "search.example.com"
+auth = BotoAWSRequestsAuth(aws_host=host, aws_region="us-east-1", aws_service="es")
 
-response = requests.get('http://search-service-foobar.us-east-1.es.amazonaws.com',
-                        auth=auth)
-print response.content
-
-{
-  "status" : 200,
-  "name" : "Stevie Hunter",
-  "cluster_name" : "elasticsearch",
-  "version" : {
-    "number" : "1.5.2",
-    etc....
-  },
-  "tagline" : "You Know, for Search"
-}
+response = requests.get("https://{}".format(host), auth=auth, timeout=10)
+response.raise_for_status()
+print(response.json())
 ```
 
 ## Support
@@ -78,7 +64,7 @@ es_client = Elasticsearch(host=es_host,
                           port=80,
                           connection_class=RequestsHttpConnection,
                           http_auth=auth)
-print es_client.info()
+print(es_client.info())
 ```
 
 ## Temporary Security Credentials
@@ -138,3 +124,4 @@ auth = BotoAWSRequestsAuth(aws_host='api.example.com',
 import requests
 response = requests.post('https://api.example.com/test', json={"foo": "bar"}, auth=auth)
 ```
+        

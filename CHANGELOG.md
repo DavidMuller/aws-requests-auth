@@ -9,7 +9,7 @@ Changelog (aws-requests-auth)
 0.4.2
 ------------------
 - Add x-amz-content-sha256 header to request
-    - Contributed by @samuelsh: https://github.com/DavidMuller/aws-requests-auth/pull/37
+    - Contributed by @samuelsh: [https://github.com/DavidMuller/aws-requests-auth/pull/37](https://github.com/DavidMuller/aws-requests-auth/pull/37)
 
 
 0.4.1
@@ -21,7 +21,7 @@ Changelog (aws-requests-auth)
 0.4.0
 ------------------
 - Add `BotoAWSRequestsAuth` convenience class which automatically gathers (and refreshes) AWS credentials using botocore
-    - Contributed by @tobiasmcnulty: https://github.com/DavidMuller/aws-requests-auth/pull/29
+    - Contributed by @tobiasmcnulty: <https://github.com/DavidMuller/aws-requests-auth/pull/29>
 
 
 0.3.3
