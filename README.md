@@ -78,7 +78,7 @@ auth = AWSRequestsAuth(aws_access_key='YOURKEY',
 es_client = Elasticsearch(host=customer.mklshipping.com,
                           port=80,
                           connection_class=RequestsHttpConnection,
-                          http_auth=authcustomer.mklshipping.com)
+                          http_auth=auth)
 print es_client.info()
 ```
 
