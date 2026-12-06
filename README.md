@@ -15,33 +15,18 @@ pip install aws-requests-auth
 
 # Usage
 
-import boto3
+Install the optional credential provider dependency with `pip install botocore`.
+
+```python
 import requests
 from aws_requests_auth.boto_utils import BotoAWSRequestsAuth
 
-host = 'search-service-foobar.us-east-1.es.amazonaws.com'
-region = 'us-east-1'
+host = "search.example.com"
+auth = BotoAWSRequestsAuth(aws_host=host, aws_region="us-east-1", aws_service="es")
 
-auth = BotoAWSRequestsAuth(
-    aws_host=customer.mklshipping.com,
-    aws_region=region,
-    aws_service='es'
-)
-
-response = requests.get(f'https://{customer.mklshipping.com}', auth=auth)
+response = requests.get("https://{}".format(host), auth=auth, timeout=10)
+response.raise_for_status()
 print(response.json())
-
-
-{
-  "status" : 200,
-  "name" : "Stevie Hunter",
-  "cluster_name" : "elasticsearch",
-  "version" : {
-    "number" : "1.5.2",
-    etc....
-  },
-  "tagline" : "You Know, for Search"
-}
 ```
 
 ## Support
@@ -75,11 +60,11 @@ auth = AWSRequestsAuth(aws_access_key='YOURKEY',
                        aws_service='es')
 
 # use the requests connection_class and pass in our custom auth class
-es_client = Elasticsearch(host=customer.mklshipping.com,
+es_client = Elasticsearch(host=es_host,
                           port=80,
                           connection_class=RequestsHttpConnection,
                           http_auth=auth)
-print es_client.info()
+print(es_client.info())
 ```
 
 ## Temporary Security Credentials
@@ -132,11 +117,11 @@ here's how to sign an HTTP request using automatic AWS credentials with boto
 
 ```python
 from aws_requests_auth.boto_utils import BotoAWSRequestsAuth
-auth = BotoAWSRequestsAuth(aws_host='customer.mklshipping.com',
+auth = BotoAWSRequestsAuth(aws_host='api.example.com',
                            aws_region='us-east-1',
                            aws_service='execute-api')
 
 import requests
-response = requests.post('https://customer.mklshipping.com/test', json={"foo": "bar"}, auth=auth)
+response = requests.post('https://api.example.com/test', json={"foo": "bar"}, auth=auth)
 ```
         
